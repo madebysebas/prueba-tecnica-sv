@@ -1,0 +1,14 @@
+{
+  "name": "prueba-tecnica",
+  "version": "1.0.0",
+  "scripts": {
+    "dev:api": "pnpm --prefix apps/api run start:dev",
+    "dev:web": "pnpm --prefix apps/web run dev",
+    "build:api": "pnpm --prefix apps/api run build",
+    "build:web": "pnpm --prefix apps/web run build",
+    "build": "pnpm run build:api && npm run build:web"
+  },
+  "author": "Sebastian Rodriguez",
+  "license": "ISC",
+  "type": "module"
+}
