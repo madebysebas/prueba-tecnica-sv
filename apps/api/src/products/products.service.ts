@@ -96,6 +96,7 @@ export class ProductsService {
     existing.upcCode = upcNum;
     existing.upcDescription = dto.upcDescription;
     existing.subCategoryId = subCategory.id;
+    existing.subCategory = subCategory;
     existing.dateAdded = dto.dateAdded || existing.dateAdded;
     existing.updatedDate = dto.updatedDate || nowIso;
     existing.addedBy = dto.addedBy || existing.addedBy;

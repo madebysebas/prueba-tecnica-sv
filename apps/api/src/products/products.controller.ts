@@ -26,21 +26,21 @@ const Roles = (...roles: UserRoleType[]) => SetMetadata(ROLES_KEY, roles);
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
-  @Get('products')
+  @Get()
   @UseGuards(JwtSecretGuard)
   @Roles('admin', 'manager')
   getProducts() {
     return this.productsService.getProducts();
   }
 
-  @Get('products/:id')
+  @Get(':id')
   @UseGuards(JwtSecretGuard)
   @Roles('admin', 'manager')
   getProduct(@Param('id', ParseIntPipe) id: number) {
     return this.productsService.getProductById(id);
   }
 
-  @Post('products')
+  @Post()
   @UseGuards(JwtSecretGuard)
   @Roles('admin')
   createProduct(
@@ -50,7 +50,7 @@ export class ProductsController {
     return this.productsService.createProduct(dto, req.user.username);
   }
 
-  @Put('products/:id')
+  @Put(':id')
   @UseGuards(JwtSecretGuard)
   @Roles('admin')
   updateProductPut(
@@ -61,7 +61,7 @@ export class ProductsController {
     return this.productsService.updateProduct(id, dto, req.user.username);
   }
 
-  @Patch('products/:id')
+  @Patch(':id')
   @UseGuards(JwtSecretGuard)
   @Roles('admin')
   updateProductPatch(
@@ -72,7 +72,7 @@ export class ProductsController {
     return this.productsService.updateProduct(id, dto, req.user.username);
   }
 
-  @Post('products/:id/delete')
+  @Post(':id/delete')
   @UseGuards(JwtSecretGuard)
   @Roles('admin')
   deleteProduct(@Param('id', ParseIntPipe) id: number) {
