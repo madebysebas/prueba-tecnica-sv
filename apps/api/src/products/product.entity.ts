@@ -5,7 +5,7 @@ import {
   ManyToOne,
   JoinColumn,
 } from 'typeorm';
-import { SubCategory } from '../categories/subcategory.entity.js';
+import type { SubCategory } from '../categories/subcategory.entity.js';
 
 const bigintTransformer = {
   to: (value?: number | string) =>
@@ -27,7 +27,7 @@ export class Product {
   @Column()
   subCategoryId: number;
 
-  @ManyToOne(() => SubCategory, (sub) => sub.products, { onDelete: 'RESTRICT' })
+  @ManyToOne('SubCategory', 'products', { onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'subCategoryId' })
   subCategory: SubCategory;
 

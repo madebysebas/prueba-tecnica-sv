@@ -7,8 +7,8 @@ import {
   JoinColumn,
   Unique,
 } from 'typeorm';
-import { Category } from './category.entity.js';
-import { Product } from '../products/product.entity.js';
+import type { Category } from './category.entity.js';
+import type { Product } from '../products/product.entity.js';
 
 @Entity('subcategories')
 @Unique(['code', 'categoryId'])
@@ -22,12 +22,10 @@ export class SubCategory {
   @Column()
   categoryId: number;
 
-  @ManyToOne(() => Category, (cat) => cat.subCategories, {
-    onDelete: 'CASCADE',
-  })
+  @ManyToOne('Category', 'subCategories', { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'categoryId' })
   category: Category;
 
-  @OneToMany(() => Product, (prod) => prod.subCategory)
+  @OneToMany('Product', 'subCategory')
   products: Product[];
 }
