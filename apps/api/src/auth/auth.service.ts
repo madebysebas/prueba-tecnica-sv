@@ -17,41 +17,25 @@ export class AuthService {
     private readonly jwtService: JwtService,
   ) {}
 
-  private findByUsername(username: string): Promise<User | null> {
-    return this.usersRepo.findOne({ where: { username } });
-  }
-
-  private findByUsernameAndPasword(
-    username: string,
-    password: string,
-  ): Promise<User | null> {
-    return this.usersRepo.findOne({ where: { username, password } });
-  }
-
-  private async issueToken(userRol: string, secret: string) {
-    const accessToken = await this.jwtService.signAsync(
-      { sub: userRol },
-      { secret, algorithm: 'HS256' },
-    );
-
-    return { accessToken };
-  }
-
   async login(data: LoginDto, headerSecret?: string) {
     if (!headerSecret)
       throw new BadRequestException(
         'Debes enviar el secret (header X-Jwt-Secret)',
       );
 
-    const user = await this.findByUsername(data.username);
+    const user = await this.usersRepo.findOne({
+      where: { username: data.username },
+    });
     if (!user) throw new UnauthorizedException('El usuario no existe');
 
-    const valid = await this.findByUsernameAndPasword(
-      data.username,
-      data.password,
-    );
-    if (!valid) throw new UnauthorizedException('Credenciales invalidas');
+    if (data.password !== user.password)
+      throw new UnauthorizedException('La contraseña es incorrecta');
 
-    return await this.issueToken(valid.role, headerSecret);
+    const accessToken = await this.jwtService.signAsync(
+      { sub: user.id, username: user.username, role: user.role },
+      { secret: headerSecret, algorithm: 'HS256' },
+    );
+
+    return { accessToken };
   }
 }
