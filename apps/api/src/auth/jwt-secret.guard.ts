@@ -45,7 +45,7 @@ export class JwtSecretGuard implements CanActivate {
   }
 
   private extractSecret(req: Request): string | undefined {
-    const headerSecret = req.headers['X-Jwt-Secret'];
+    const headerSecret = req.headers['x-jwt-secret'];
     if (typeof headerSecret === 'string' && headerSecret.trim()) {
       return headerSecret.trim();
     }

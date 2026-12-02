@@ -6,8 +6,13 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.enableCors({
-    origin: '*',
-    allowedHeaders: ['Content-type', 'Authorization', 'X-Jwt-Secret'],
+    origin: true,
+    allowedHeaders: [
+      'Content-type',
+      'Authorization',
+      'X-Jwt-Secret',
+      'x-jwt-secret',
+    ],
   });
 
   app.useGlobalPipes(
